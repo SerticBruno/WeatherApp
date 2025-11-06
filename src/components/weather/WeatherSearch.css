@@ -1,0 +1,269 @@
+.weather-search {
+  margin-bottom: 2rem;
+}
+
+.search-form {
+  width: 100%;
+}
+
+.search-input-group {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.city-search-wrapper {
+  flex: 1;
+}
+
+.days-select {
+  padding: 0.875rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: white;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  min-width: 120px;
+}
+
+.days-select:hover {
+  border-color: #667eea;
+}
+
+.days-select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.search-button {
+  padding: 0.875rem 1.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+  align-self: flex-start;
+  min-width: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.search-button-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  flex-shrink: 0;
+}
+
+.search-button-text {
+  flex: 1;
+  text-align: center;
+}
+
+.search-button .spinner {
+  border-color: rgba(255, 255, 255, 0.2);
+  border-top-color: white;
+}
+
+.search-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.search-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.search-error {
+  background-color: #fee;
+  color: #c33;
+  padding: 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #fcc;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.selected-city-info {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background-color: #f0f7ff;
+  border: 1px solid #b3d9ff;
+  border-radius: 6px;
+  color: #0066cc;
+  font-size: 0.9rem;
+}
+
+.selected-city-info strong {
+  font-weight: 600;
+}
+
+/* Current Temperature Display */
+.current-temperature-display {
+  margin-top: 1rem;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  color: white;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  animation: fadeIn 0.3s ease-in;
+  transition: background-image 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.current-temp-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  margin-top: 4rem;
+}
+
+.temp-icon {
+  font-size: 2rem;
+}
+
+.temp-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.current-temp-time {
+  font-size: 1.25rem;
+  font-weight: 600;
+  opacity: 0.95;
+  margin-bottom: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.temp-feels-like {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.temp-description {
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  text-align: left;
+  margin-bottom: 0.75rem;
+  opacity: 0.95;
+}
+
+.current-temp-weather-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.weather-detail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.weather-detail-label {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.weather-detail-value {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.current-temp-location {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin-bottom: 0.75rem;
+  text-align: left;
+}
+
+@media (prefers-color-scheme: dark) {
+  .selected-city-info {
+    background-color: #1a2332;
+    border-color: #2a4a6b;
+    color: #66b3ff;
+  }
+  
+  .current-temperature-display {
+    background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@media (max-width: 768px) {
+  .search-input-group {
+    flex-direction: column;
+  }
+
+  .days-select {
+    width: 100%;
+  }
+
+  .search-button {
+    width: 100%;
+  }
+
+  .current-temp-weather-details {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .weather-detail-label {
+    font-size: 0.75rem;
+  }
+
+  .weather-detail-value {
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .days-select {
+    background-color: #2d3748;
+    border-color: #4a5568;
+    color: #e0e0e0;
+  }
+
+  .days-select:hover {
+    border-color: #667eea;
+  }
+
+  .days-select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+  }
+}
+
