@@ -28,14 +28,26 @@ const Register = () => {
       return;
     }
 
+    if (!/\d/.test(password)) {
+      setError('Lozinka mora sadržavati najmanje jedan broj');
+      return;
+    }
+
     setLoading(true);
 
     try {
       await register(email, password);
       navigate('/dashboard');
     } catch (err: any) {
-      const errorMessage = err?.message || err?.response?.data?.message || 'Pogreška pri registraciji. Pokušajte ponovno.';
-      setError(errorMessage);
+      const errors = err?.response?.data?.errors;
+      if (errors && Array.isArray(errors) && errors.length > 0) {
+        // Show errors directly from API without translation
+        setError(errors.length === 1 ? errors[0] : errors.join('\n'));
+      } else {
+        // Fallback to message or default error
+        const errorMessage = err?.message || err?.response?.data?.message || 'Pogreška pri registraciji. Pokušajte ponovno.';
+        setError(errorMessage);
+      }
     } finally {
       setLoading(false);
     }
@@ -55,7 +67,11 @@ const Register = () => {
           {error && (
             <div className="error-message" role="alert">
               <span className="error-icon">⚠️</span>
-              <span className="error-text">{error}</span>
+              <div className="error-text">
+                {error.split('\n').map((line, index) => (
+                  <div key={index}>{line}</div>
+                ))}
+              </div>
             </div>
           )}
           

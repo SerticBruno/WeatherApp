@@ -53,10 +53,23 @@ export const authService = {
       }
       return response.data;
     } catch (error: any) {
-      // Prikazujemo user-friendly poruke o greškama
       if (error.response?.status === 400) {
         const message = error.response.data?.message || 'Registracija nije uspjela. Provjerite unesene podatke.';
-        throw new Error(message);
+        const apiError = new Error(message) as any;
+        
+        if (error.response.data?.errors) {
+          const errorsObj = error.response.data.errors;
+          const errorMessages: string[] = [];
+          
+          Object.keys(errorsObj).forEach((key) => {
+            if (Array.isArray(errorsObj[key])) {
+              errorMessages.push(...errorsObj[key]);
+            }
+          });
+          
+          apiError.response = { data: { errors: errorMessages } };
+        }
+        throw apiError;
       } else if (isNetworkError(error)) {
         throw new Error('Backend server nije dostupan. Provjerite da li je backend pokrenut.');
       } else {
